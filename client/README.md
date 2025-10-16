@@ -86,3 +86,7 @@
    - Keep secrets out of the repository; rely on environment variables or secret managers.
 
 This captures the full flow from the browser’s Delete click through the Express middleware/router/controller stack to Postgres and back, along with the infrastructure steps needed to run the same stack in production.
+
+---
+
+

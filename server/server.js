@@ -19,6 +19,8 @@ app.get("/", (req, res) => {
 
 app.use("/gifts", router);
 
+app.use(express.json());
+
 //
 const PORT = process.env.PORT || 3001;
 

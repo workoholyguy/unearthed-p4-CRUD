@@ -5,6 +5,8 @@ import Gifts from "./pages/Gifts";
 import GiftDetails from "./pages/GiftDetails";
 import PageNotFound from "./pages/PageNotFound";
 import { Link } from "react-router-dom";
+import CreateGift from "./pages/CreateGift";
+import EditGift from "./pages/EditGift";
 
 const App = () => {
   const [gifts, setGifts] = useState([]);
@@ -30,8 +32,16 @@ const App = () => {
       element: <GiftDetails />,
     },
     {
+      path: "/edit/:id",
+      element: <EditGift data={gifts} />,
+    },
+    {
       path: "/*",
       element: <PageNotFound />,
+    },
+    {
+      path: "/new",
+      element: <CreateGift />,
     },
   ]);
 
@@ -44,6 +54,9 @@ const App = () => {
             <h1>UnEarthed</h1>
           </div>
           <div className="header-right">
+            <Link to="/new">
+              <button className="addBtn">+ Add Gift</button>
+            </Link>
             <Link to="/">
               <button className="homeBtn">Home</button>
             </Link>

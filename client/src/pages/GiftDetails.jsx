@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import React, { useState, useEffect } from "react";
+import { apiFetch } from "../utils/api";
 import "./GiftDetails.css";
 
 const GiftDetails = () => {
@@ -20,7 +21,7 @@ const GiftDetails = () => {
   useEffect(() => {
     const fetchGiftById = async () => {
       try {
-        const response = await fetch(`/gifts/${id}`);
+        const response = await apiFetch(`/gifts/${id}`);
         if (!response.ok) {
           throw new Error(`Unable to load gift ${id}`);
         }

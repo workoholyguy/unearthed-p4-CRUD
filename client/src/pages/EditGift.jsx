@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+import { apiFetch } from "../utils/api";
 import "./EditGift.css";
 
 const EditGift = () => {
@@ -17,9 +18,17 @@ const EditGift = () => {
 
   useEffect(() => {
     const fetchGiftById = async () => {
-      const response = await fetch(`/gifts/${id}`);
-      const data = await response.json();
-      setGift(data);
+      try {
+        const response = await apiFetch(`/gifts/${id}`);
+        if (!response.ok) {
+          console.error("Failed to load gift", await response.text());
+          return;
+        }
+        const data = await response.json();
+        setGift(data);
+      } catch (error) {
+        console.error("Failed to load gift", error);
+      }
     };
 
     fetchGiftById();
@@ -47,7 +56,7 @@ const EditGift = () => {
     };
 
     try {
-      const response = await fetch(`/gifts/${id}`, options);
+      const response = await apiFetch(`/gifts/${id}`, options);
       if (!response.ok) {
         console.error("Gift update failed", await response.text());
         return;
@@ -70,7 +79,7 @@ const EditGift = () => {
     };
 
     try {
-      const response = await fetch(`/gifts/${id}`, options);
+      const response = await apiFetch(`/gifts/${id}`, options);
       if (!response.ok) {
         console.error("Gift deletion failed", await response.text());
         return;

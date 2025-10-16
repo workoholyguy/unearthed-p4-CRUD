@@ -5,11 +5,18 @@ import cors from "cors";
 
 const app = express();
 
-// ✅ CORS: only allow frontend origin (local or Netlify)
-const allowedOrigin = process.env.CLIENT_ORIGIN || "http://localhost:5173";
+// ✅ CORS: allow configured frontend origins (support comma-separated list)
+const rawOrigins = process.env.CLIENT_ORIGIN ?? "http://localhost:5173";
+const allowedOrigins = rawOrigins.split(",").map((origin) => origin.trim()).filter(Boolean);
+
 app.use(
   cors({
-    origin: allowedOrigin,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`Origin ${origin} not allowed by CORS`));
+    },
   })
 );
 

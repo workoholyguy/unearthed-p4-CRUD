@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { apiFetch } from "../utils/api";
 import "./CreateGift.css";
 
 const CreateGift = () => {
@@ -41,7 +42,7 @@ const CreateGift = () => {
     };
 
     try {
-      const response = await fetch("/gifts", options);
+      const response = await apiFetch("/gifts", options);
       if (!response.ok) {
         console.error("Gift creation failed", await response.text());
         return;

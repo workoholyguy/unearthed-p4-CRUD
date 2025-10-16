@@ -7,14 +7,23 @@ import PageNotFound from "./pages/PageNotFound";
 import { Link } from "react-router-dom";
 import CreateGift from "./pages/CreateGift";
 import EditGift from "./pages/EditGift";
+import { apiFetch } from "./utils/api";
 
 const App = () => {
   const [gifts, setGifts] = useState([]);
 
   const fetchGifts = async () => {
-    const response = await fetch("/gifts");
-    const data = await response.json();
-    setGifts(data);
+    try {
+      const response = await apiFetch("/gifts");
+      if (!response.ok) {
+        console.error("Failed to load gifts", await response.text());
+        return;
+      }
+      const data = await response.json();
+      setGifts(data);
+    } catch (error) {
+      console.error("Failed to load gifts", error);
+    }
   };
 
   useEffect(() => {

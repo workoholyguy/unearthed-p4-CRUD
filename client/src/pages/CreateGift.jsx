@@ -30,7 +30,7 @@ const CreateGift = () => {
     });
   };
 
-  const createGift = (event) => {
+  const createGift = async (event) => {
     event.preventDefault();
     const options = {
       method: "POST",
@@ -40,9 +40,16 @@ const CreateGift = () => {
       body: JSON.stringify(gift),
     };
 
-    const response = fetch("/gifts", options);
-
-    window.location = "/";
+    try {
+      const response = await fetch("/gifts", options);
+      if (!response.ok) {
+        console.error("Gift creation failed", await response.text());
+        return;
+      }
+      window.location.assign("/");
+    } catch (error) {
+      console.error("Gift creation failed", error);
+    }
   };
 
   return (

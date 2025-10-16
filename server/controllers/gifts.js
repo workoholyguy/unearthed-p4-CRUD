@@ -87,11 +87,26 @@ export const updateGift = async (req, res) => {
       image = $4,
       description = $5,
       submittedby = $6,
-      submittedon= $7 
+      submittedon = $7 
       WHERE id = $8
+      RETURNING *
       `,
-      [name, pricepoint, audience, image, description, submittedby, submittedon]
+      [
+        name,
+        pricepoint,
+        audience,
+        image,
+        description,
+        submittedby,
+        submittedon,
+        id,
+      ]
     );
+
+    if (results.rowCount === 0) {
+      return res.status(404).json({ error: `Gift with id ${id} not found` });
+    }
+
     res.status(200).json(results.rows[0]);
   } catch (error) {
     res.status(409).json({ error: error.message });
@@ -114,4 +129,4 @@ export const deleteGift = async (req, res) => {
   }
 };
 
-export default { getGifts, getGiftById, createGift, updateGift, deleteGift };
+// export default { getGifts, getGiftById, createGift, updateGift, deleteGift };

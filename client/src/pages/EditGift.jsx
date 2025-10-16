@@ -36,7 +36,7 @@ const EditGift = () => {
     });
   };
 
-  const updateGift = (event) => {
+  const updateGift = async (event) => {
     event.preventDefault();
     const options = {
       method: "PATCH",
@@ -46,12 +46,19 @@ const EditGift = () => {
       body: JSON.stringify(gift),
     };
 
-    const response = fetch(`/gifts/${id}`, options);
-
-    window.location = "/";
+    try {
+      const response = await fetch(`/gifts/${id}`, options);
+      if (!response.ok) {
+        console.error("Gift update failed", await response.text());
+        return;
+      }
+      window.location.assign("/");
+    } catch (error) {
+      console.error("Gift update failed", error);
+    }
   };
 
-  const deleteGift = (event) => {
+  const deleteGift = async (event) => {
     event.preventDefault();
 
     const options = {
@@ -62,9 +69,16 @@ const EditGift = () => {
       body: JSON.stringify(gift),
     };
 
-    const response = fetch(`/gifts/${id}`, options);
-
-    window.location = "/";
+    try {
+      const response = await fetch(`/gifts/${id}`, options);
+      if (!response.ok) {
+        console.error("Gift deletion failed", await response.text());
+        return;
+      }
+      window.location.assign("/");
+    } catch (error) {
+      console.error("Gift deletion failed", error);
+    }
   };
 
   return (
